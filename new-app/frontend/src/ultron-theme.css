@@ -1,0 +1,57 @@
+/* Gives Ultron's own screens the JARVIS look by changing its design tokens
+ * (see src/jarvis/jarvis.css and Project V's DESIGN.md): dark only, near-black
+ * surfaces, white text, no tinted accents, large radii, Inter and Mona Sans. */
+@import "@fontsource-variable/mona-sans/index.css";
+
+@font-face {
+  font-family: "Inter Variable";
+  src: url("./jarvis/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root:root,
+:root.dark:root,
+:root.light:root {
+  --color-bg: #090909;
+  --color-bg-secondary: #141414;
+  --color-bg-tertiary: #1c1c1c;
+  --color-surface: #141414;
+  --color-sidebar: #141414;
+  --color-border: #262626;
+  --color-border-subtle: #1a1a1a;
+  --color-text: #ffffff;
+  --color-text-secondary: #999999;
+  --color-text-tertiary: #999999;
+  --color-text-inverse: #000000;
+  --color-accent: #ffffff;
+  --color-accent-hover: #e6e6e6;
+  --color-accent-subtle: #1c1c1c;
+  --color-accent-glow: transparent;
+  --color-on-accent: #000000;
+  --color-user-bubble: #1c1c1c;
+  --color-user-bubble-text: #ffffff;
+  --color-code-bg: #1c1c1c;
+  --color-input-bg: #1c1c1c;
+  --color-input-border: #262626;
+  --color-disabled-bg: #1c1c1c;
+  --color-success: #22c55e;
+  --color-warning: #ff7a3d;
+  --color-error: #ff5577;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.25rem;
+  --font-display: "Mona Sans Variable", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+/* Inside the shell, its tabs replace Ultron's sidebar. The classic chat keeps
+ * it, because it holds the list of old conversations. */
+.embedded:not(.view-chat) .ultron-sidebar,
+.embedded .hud-backdrop {
+  display: none;
+}

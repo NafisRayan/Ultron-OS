@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same shape as assets/logo.svg, inside the part that every launcher shows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="34" android:translateY="34" android:scaleX="0.5263" android:scaleY="0.5263">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="16" android:pathData="M8,0V38a30,30 0 0,0 60,0V0" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M38,19.5a10.5,10.5 0 1,0 0,21a10.5,10.5 0 1,0 0,-21z" />
+    </group>
+</vector>

@@ -1,0 +1,13 @@
+import { cn } from "@j/lib/cn"
+
+function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="skeleton"
+      className={cn("animate-pulse rounded-md bg-control", className)}
+      {...props}
+    />
+  )
+}
+
+export { Skeleton }

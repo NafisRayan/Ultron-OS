@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same shape as assets/logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="76dp" android:height="76dp" android:viewportWidth="76" android:viewportHeight="76">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="16" android:pathData="M8,0V38a30,30 0 0,0 60,0V0" />
+    <path android:fillColor="#FFB26BFF" android:pathData="M38,19.5a10.5,10.5 0 1,0 0,21a10.5,10.5 0 1,0 0,-21z" />
+</vector>
