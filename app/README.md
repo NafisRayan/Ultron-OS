@@ -10,6 +10,7 @@ Commands are run in this folder. On Windows use `.\gradlew`, elsewhere `./gradle
 | Desktop, run | `gradlew :shared:run` | Nothing more |
 | Desktop, installer | `gradlew :shared:packageDistributionForCurrentOS` | Makes an installer for the system you build on |
 | Android | `gradlew :androidApp:assembleDebug` | An Android SDK. Set `ANDROID_HOME`, or `sdk.dir` in `local.properties`. Without it, Android is left out of the build |
+| Android, signed release | `gradlew :androidApp:assembleRelease` | The above, plus `androidApp/keystore.properties` (storeFile, storePassword, keyAlias, keyPassword). Without it, the release APK is unsigned |
 | iOS | Open `iosApp/iosApp.xcodeproj` in Xcode and choose your team | A Mac with Xcode |
 | Tests | `gradlew :shared:jvmTest` | Pictures of every screen are saved in `shared/build/screens` |
 

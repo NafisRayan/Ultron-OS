@@ -28,7 +28,11 @@ val productSource = tasks.register("productSource") {
 kotlin {
     android {
         namespace = "app.assistant.shared"
-        compileSdk = libs.versions.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.compileSdkInt.get().toInt()) {
+                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.minSdk.get().toInt()
         compilerOptions { jvmTarget = JvmTarget.JVM_17 }
         androidResources { enable = true }

@@ -213,14 +213,16 @@ Open **Control**, then **Phone**, and scan the code:
 | Voice, Pilot, agents, connections, phone link | Written, **never run**. Waits for the security review |
 | Gmail, Calendar, Google Tasks | Written, never tried. Needs your account |
 | Video and films | Tested with a made-up provider only |
-| Android app | Written, **never compiled**. Needs the Android SDK |
+| Android app | **Builds.** A debug APK and a signed release APK compile with `gradlew` (see [app/README.md](app/README.md)). Not yet tried on a phone |
 | iOS app | The Kotlin code compiles. The Xcode project was never opened, because that needs a Mac |
 
 [PROGRESS.md](PROGRESS.md) has the details and the known gaps.
 
 ## Start
 
-**After you approve the security review**, on Windows, with [uv](https://docs.astral.sh/uv/) and a JDK (17 or newer). Run these in this folder.
+**After you approve the security review**, on Windows, with [uv](https://docs.astral.sh/uv/), a JDK 21 (tests and the Android build) and Node 22.22+ (web tests). Run these in this folder.
+
+The Android app needs the Android SDK with the licence accepted, and builds against `android-37.2` (`compileSdk` in `app/gradle/libs.versions.toml`, which Coil 3.7 requires). A signed release APK needs a keystore, configured through `app/gradle.properties`.
 
 1. Install the engine:
 
