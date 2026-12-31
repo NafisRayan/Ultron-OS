@@ -179,11 +179,11 @@ def test_ultron_bugbounty_route_respects_disable_flag(monkeypatch) -> None:
 
 
 def test_ultron_brain_default_wiring_includes_optional_modules(monkeypatch) -> None:
-    """Default configuration retains desktop_control and bugbounty."""
+    """Desktop control stays on by default; bug bounty is off unless enabled."""
     from ultron.server import ultron_brain
 
     monkeypatch.delenv("ULTRON_DISABLE_DESKTOP_CONTROL", raising=False)
-    monkeypatch.delenv("ULTRON_DISABLE_BUGBOUNTY", raising=False)
+    monkeypatch.delenv("ULTRON_ENABLE_BUGBOUNTY", raising=False)
     monkeypatch.setattr(sys, "platform", "win32")  # desktop control is Windows-only
 
     fake_desktop = SimpleNamespace(
@@ -195,8 +195,27 @@ def test_ultron_brain_default_wiring_includes_optional_modules(monkeypatch) -> N
 
     module_names = {m.__name__ for m in ultron_brain._modules()}
     assert "ultron.server.desktop_control" in module_names
-    assert "ultron.server.bugbounty" in module_names
+    assert "ultron.server.bugbounty" not in module_names
     assert "desktop_click" in ultron_brain._guard_prompt()
+    assert "bugbounty_scope" not in ultron_brain._guard_prompt()
+
+
+def test_ultron_brain_wires_bugbounty_when_enabled(monkeypatch) -> None:
+    """ULTRON_ENABLE_BUGBOUNTY=1 wires the scanner back in."""
+    from ultron.server import ultron_brain
+
+    monkeypatch.setenv("ULTRON_ENABLE_BUGBOUNTY", "1")
+    monkeypatch.setattr(sys, "platform", "win32")
+
+    fake_desktop = SimpleNamespace(
+        __name__="ultron.server.desktop_control",
+        TOOLS=[{"type": "function", "function": {"name": "desktop_click"}}],
+        NAMES={"desktop_click"},
+    )
+    fake_desktop_control(monkeypatch, fake_desktop)
+
+    module_names = {m.__name__ for m in ultron_brain._modules()}
+    assert "ultron.server.bugbounty" in module_names
     assert "bugbounty_scope" in ultron_brain._guard_prompt()
 
 

@@ -9,6 +9,7 @@ import pytest
 pytest.importorskip("uiautomation")
 
 from tests.clock_fakes import own_clock  # noqa: E402
+from jarvis import safety  # noqa: E402
 from ultron.server import desktop_control as d  # noqa: E402
 from ultron.server import ultron_brain as b  # noqa: E402
 
@@ -118,7 +119,9 @@ def test_click_reports_whether_the_page_changed(monkeypatch):
             [d._El("Mute", "Button", 5, 5, False)],
         ]
     )
-    monkeypatch.setattr(d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge"))
+    monkeypatch.setattr(
+        d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge", ClassName="Chrome_WidgetWin_1")
+    )
     monkeypatch.setattr(d, "_snapshot", lambda w, fresh=False: next(pages))
     monkeypatch.setattr(d, "focus", lambda h: True)
     monkeypatch.setattr(d.screen_text, "ocr", lambda img: [])
@@ -259,10 +262,8 @@ def test_a_json_style_bare_call_runs_instead_of_being_spoken(monkeypatch):
 
 
 def test_headings_and_the_browsers_close_button():
-    assert d._RISKY.search("Close") and d._RISKY.search("Close tab")
-    assert not d._RISKY.search("Close friends") and not d._RISKY.search(
-        "Closed captions"
-    )
+    assert safety.risky("Close") and safety.risky("Close tab")
+    assert not safety.risky("Close friends") and not safety.risky("Closed captions")
 
 
 def test_a_short_follow_up_reads_the_page_only_when_it_names_something_there(
@@ -322,7 +323,9 @@ def test_a_round_where_one_click_worked_is_not_doubted(monkeypatch):
 
 def test_a_click_that_opens_a_dialog_says_so(monkeypatch):
     opened = iter([set(), {"Open"}])
-    monkeypatch.setattr(d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge"))
+    monkeypatch.setattr(
+        d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge", ClassName="Chrome_WidgetWin_1")
+    )
     monkeypatch.setattr(
         d, "_snapshot", lambda w, fresh=False: [d._El("Reel", "Button", 5, 5, False)]
     )
@@ -446,7 +449,9 @@ def test_a_text_box_named_post_is_typed_into_but_a_post_button_waits_for_yes(
         d._El("Post body text field", "Edit", 5, 5, False),
         d._El("Post", "Button", 9, 9, False),
     ]
-    monkeypatch.setattr(d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge"))
+    monkeypatch.setattr(
+        d, "_window", lambda app: NS(NativeWindowHandle=1, Name="Edge", ClassName="Chrome_WidgetWin_1")
+    )
     monkeypatch.setattr(d, "_snapshot", lambda w, fresh=False: els)
     monkeypatch.setattr(d, "aim", lambda el: None)
     monkeypatch.setattr(d, "execute", lambda action, payload: f"did {payload['name']}")

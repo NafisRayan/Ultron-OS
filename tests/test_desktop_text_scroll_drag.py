@@ -62,6 +62,7 @@ class Screen:
         self.win = NS(
             NativeWindowHandle=1,
             Name="Canvas",
+            ClassName="Canvas",
             BoundingRectangle=NS(left=-800, top=0, right=0, bottom=600),
         )
         monkeypatch.setattr(d, "_snapshot", lambda *a, **k: self.items)
@@ -303,6 +304,8 @@ def test_the_real_wheel_and_drag_let_go_of_the_button(monkeypatch):
         NS(
             SetCursorPos=lambda x, y: events.append((x, y)),
             mouse_event=lambda *a: events.append(a),
+            GetAsyncKeyState=lambda _k: 0,
+            GetCursorPos=lambda pt: (pt.__setitem__(0, 0), pt.__setitem__(1, 0), 1)[2],
         ),
     )
     own_clock(monkeypatch, d, sleep=lambda s: None)

@@ -77,6 +77,13 @@ class _Keyboard:
 
         return send
 
+    def GetCursorPos(self, pt):  # the user never moves the mouse in these tests
+        pt[0] = pt[1] = 0
+        return 1
+
+    def GetAsyncKeyState(self, _key):  # Esc is never held here
+        return 0
+
 
 @pytest.mark.skipif(sys.platform != "win32", reason="real keys and mouse: Windows")
 def test_esc_ends_a_long_typing(monkeypatch):
